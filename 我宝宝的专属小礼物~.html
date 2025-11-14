@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给宝贝的专属惊喜</title>
+    <style>
+        body {
+            background-color: #ffeffe;
+            font-family: "微软雅黑", sans-serif;
+            text-align: center;
+            padding-top: 80px;
+            margin: 0;
+            overflow: hidden;
+            animation: bgColor 10s infinite alternate;
+        }
+        @keyframes bgColor {
+            0% { background-color: #ffeffe; }
+            50% { background-color: #fceaff; }
+            100% { background-color: #ffefff; }
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1.5s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: #ff69b4;
+            font-size: 32px;
+            margin-bottom: 20px;
+            animation-delay: 0.3s;
+        }
+        p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+        .p1 { animation-delay: 0.6s; }
+        .p2 { animation-delay: 0.9s; }
+        .btn {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 5px;
+            animation-delay: 1.2s;
+        }
+        .btn:hover {
+            background-color: #ff1493;
+            transform: scale(1.05);
+        }
+        .heart {
+            color: red;
+            animation: heartBeat 1.5s infinite;
+        }
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .falling-heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        /* 照片容器样式（同意后显示） */
+        .photo-container {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .couple-photo {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: scale(0.8);
+            animation: photoShow 2s forwards; /* 照片渐显+放大特效 */
+        }
+        @keyframes photoShow {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        /* 给照片加不同延迟，依次显示 */
+        .photo1 { animation-delay: 0.5s; }
+        .photo2 { animation-delay: 1s; }
+        .photo3 { animation-delay: 1.5s; }
+    </style>
+</head>
+<body>
+    <div class="heart-container" id="heartContainer"></div>
+
+    <div class="container">
+        <h1 class="fade-in">宝贝，我有话想对你说</h1>
+        <p class="fade-in p1">认识你的每一天，都像吃了糖一样甜<span class="heart">💖</span></p>
+        <p class="fade-in p2">你是我生命里的光，想一直牵着你的手走下去</p>
+        <button class="btn fade-in" onclick="showSurprise()">点击查看我的心意</button>
+
+        <!-- 提问内容 -->
+        <div id="surprise" style="display: none; margin-top: 30px;">
+            <h2 class="fade-in">我超喜欢你！</h2>
+            <p class="fade-in p1">往后的日子，也请多指教呀～</p>
+            <p class="fade-in p2">愿意一直做我的女朋友吗？</p>
+            <button class="btn fade-in" onclick="showYes()">愿意</button>
+            <button class="btn fade-in" onclick="showNo()">再想想</button>
+        </div>
+
+        <!-- 同意后内容（含照片+新音乐） -->
+        <div id="yes" style="display: none; margin-top: 30px;">
+            <h2 class="fade-in">耶！太开心了～</h2>
+            <p class="fade-in p1">我爱你，宝贝<span class="heart">💞</span></p>
+            <p class="fade-in p2">这是我们最珍贵的回忆呀～</p>
+            <!-- 照片容器（后续上传照片后，修改src属性） -->
+            <div class="photo-container">
+                <img class="couple-photo photo1" src="照片1的文件名.jpg" alt="我们的合照1">
+                <img class="couple-photo photo2" src="照片2的文件名.jpg" alt="我们的合照2">
+                <!-- 想加更多照片，复制上面一行，改photo3、文件名即可 -->
+            </div>
+        </div>
+
+        <!-- 拒绝后内容 -->
+        <div id="no" style="display: none; margin-top: 30px;">
+            <h2 class="fade-in">不行哦～</h2>
+            <p class="fade-in p1">我会一直问，直到你同意！</p>
+            <button class="btn fade-in" onclick="showSurpriseAgain()">再问一次</button>
+        </div>
+    </div>
+
+    <!-- 音乐控件（2首音乐，默认隐藏，通过JS控制播放） -->
+<audio id="music1" src="https://y.qq.com/n/ryqq/songDetail/003i5DoM2e26lQ" loop preload="auto"></audio>
+<audio id="music2" src="https://y.qq.com/n/ryqq/songDetail/0039MnYb0qxYhV" loop preload="auto"> ></audio>
+
+    <script>
+        // 获取音乐元素
+        const music1 = document.getElementById('music1');
+        const music2 = document.getElementById('music2');
+        let isFirstPlay = true; // 标记是否第一次播放音乐
+
+        // 文字渐显效果
+        function addFadeInEffect(element) {
+            const fadeElements = element.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => {
+                el.style.animation = 'none';
+                setTimeout(() => {
+                    el.style.animation = '';
+                }, 10);
+            });
+        }
+
+        // 爱心飘落
+        function createFallingHearts() {
+            const container = document.getElementById('heartContainer');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'falling-heart';
+                heart.textContent = '💖';
+                const left = Math.random() * 100;
+                const size = 15 + Math.random() * 20;
+                const duration = 5 + Math.random() * 10;
+                heart.style.left = `${left}%`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.animationDuration = `${duration}s`;
+                container.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, duration * 1000);
+            }, 300);
+        }
+
+        // 页面交互逻辑
+        function showSurprise() {
+            // 第一次点击时播放初始音乐（解决浏览器自动播放限制）
+            if (isFirstPlay) {
+                music1.play().catch(() => {
+                    // 如果自动播放失败，提示用户点击页面
+                    alert('请点击页面任意位置开启音乐～');
+                    document.body.addEventListener('click', () => {
+                        music1.play();
+                        isFirstPlay = false;
+                    }, { once: true });
+                });
+                isFirstPlay = false;
+            }
+
+            const surprise = document.getElementById('surprise');
+            surprise.style.display = 'block';
+            addFadeInEffect(surprise);
+        }
+
+        function showYes() {
+            // 切换音乐：停止初始音乐，播放甜蜜音乐
+            music1.pause();
+            music2.play();
+
+            document.getElementById('yes').style.display = 'block';
+            document.getElementById('surprise').style.display = 'none';
+            addFadeInEffect(document.getElementById('yes'));
+        }
+
+        function showNo() {
+            document.getElementById('no').style.display = 'block';
+            document.getElementById('surprise').style.display = 'none';
+            addFadeInEffect(document.getElementById('no'));
+        }
+
+        function showSurpriseAgain() {
+            document.getElementById('no').style.display = 'none';
+            showSurprise();
+        }
+
+        // 页面加载启动爱心飘落
+        window.onload = createFallingHearts;
+    </script>
+</body>
+</html>
